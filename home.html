@@ -3,16 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Dashboard | Flexi Educational Consult</title>
-
     <style>
         :root {
             --primary-bg: #f4f7f9;
             --text-dark: #1a2a6c;
             --accent-purple: #6a11cb;
         }
-
+        * { box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--primary-bg);
@@ -22,973 +20,282 @@
             flex-direction: column;
             align-items: center;
         }
-
-        header {
-            text-align: center;
-            margin-bottom: 20px;
-            width: 100%;
-        }
-
-        .logo {
-            width: 65px;
-            height: auto;
-            margin-bottom: 10px;
-        }
-
-        h1 {
-            color: var(--text-dark);
-            font-size: 1.4rem;
-            margin: 0;
-            font-weight: 800;
-        }
-
+        header { text-align: center; margin-bottom: 20px; width: 100%; }
+        .logo { width: 65px; height: auto; margin-bottom: 10px; }
+        h1 { color: var(--text-dark); font-size: 1.4rem; margin: 0; font-weight: 800; }
         #centerBadge {
-            display: inline-block;
-            margin-top: 10px;
-            padding: 8px 20px;
-            background: white;
-            border: 2px solid var(--accent-purple);
-            color: var(--accent-purple);
-            border-radius: 25px;
-            font-size: 0.85rem;
-            font-weight: bold;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: inline-block; margin-top: 10px; padding: 8px 20px;
+            background: white; border: 2px solid var(--accent-purple);
+            color: var(--accent-purple); border-radius: 25px; font-size: .85rem;
+            font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,.05);
         }
-
         .dashboard-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            width: 100%;
-            max-width: 450px;
-            margin-top: 25px;
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px; width: 100%; max-width: 450px; margin-top: 25px;
         }
-
         .card {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            aspect-ratio: 1 / 1;
-            border-radius: 28px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: white;
-            text-align: center;
-            padding: 15px;
-            box-sizing: border-box;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-            transition: 0.2s ease;
+            display: flex; align-items: center; justify-content: center;
+            aspect-ratio: 1 / 1; border-radius: 28px; text-decoration: none;
+            font-weight: 600; font-size: .95rem; color: white; text-align: center;
+            padding: 15px; box-shadow: 0 6px 15px rgba(0,0,0,.1);
+            transition: transform .2s ease, opacity .2s ease;
         }
-
-        .card:active {
-            transform: scale(0.92);
-            opacity: 0.9;
+        .card:active { transform: scale(.96); opacity: .9; }
+        .c1 { background: linear-gradient(135deg,#6a11cb 0%,#2575fc 100%); }
+        .c2 { background: linear-gradient(135deg,#483d8b 0%,#6a5acd 100%); }
+        .c3 { background: linear-gradient(135deg,#1e3c72 0%,#2a5298 100%); }
+        .c4 { background: linear-gradient(135deg,#7028e4 0%,#e5b2ca 100%); }
+        .c5 { background: linear-gradient(135deg,#00c6ff 0%,#0072ff 100%); }
+        .c6 { background: linear-gradient(135deg,#5f72bd 0%,#9b23ea 100%); }
+        .c7 { background: linear-gradient(135deg,#2193b0 0%,#6dd5ed 100%); }
+        .c8 { background: linear-gradient(135deg,#373b44 0%,#4286f4 100%); }
+        /* New Flexi Support Centre card */
+        .support-card {
+            background: linear-gradient(135deg,#075e54 0%,#2e8b57 100%);
+            border: 2px solid rgba(255,255,255,.25);
         }
-
-        .c1 {
-            background: linear-gradient(
-                135deg,
-                #6a11cb 0%,
-                #2575fc 100%
-            );
-        }
-
-        .c2 {
-            background: linear-gradient(
-                135deg,
-                #483d8b 0%,
-                #6a5acd 100%
-            );
-        }
-
-        .c3 {
-            background: linear-gradient(
-                135deg,
-                #1e3c72 0%,
-                #2a5298 100%
-            );
-        }
-
-        .c4 {
-            background: linear-gradient(
-                135deg,
-                #7028e4 0%,
-                #e5b2ca 100%
-            );
-        }
-
-        .c5 {
-            background: linear-gradient(
-                135deg,
-                #00c6ff 0%,
-                #0072ff 100%
-            );
-        }
-
-        .c6 {
-            background: linear-gradient(
-                135deg,
-                #5f72bd 0%,
-                #9b23ea 100%
-            );
-        }
-
-        .c7 {
-            background: linear-gradient(
-                135deg,
-                #2193b0 0%,
-                #6dd5ed 100%
-            );
-        }
-
-        .c8 {
-            background: linear-gradient(
-                135deg,
-                #373b44 0%,
-                #4286f4 100%
-            );
-        }
-
-        .logout-section {
-            margin-top: 40px;
-            width: 100%;
-            text-align: center;
-        }
-
+        .logout-section { margin-top: 40px; width: 100%; text-align: center; }
         #logoutBtn {
-            background: #fff;
-            border: 1px solid #d63031;
-            color: #d63031;
-            padding: 8px 20px;
-            border-radius: 15px;
-            font-weight: bold;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: 0.3s;
+            background: #fff; border: 1px solid #d63031; color: #d63031;
+            padding: 8px 20px; border-radius: 15px; font-weight: bold;
+            font-size: .85rem; cursor: pointer; transition: .3s;
         }
-
-        #logoutBtn:hover {
-            background: #feebeb;
-        }
-
-        /* =====================================================
-           AUTH LOADING
-        ====================================================== */
-
+        #logoutBtn:hover { background: #feebeb; }
+        #logoutBtn:disabled { opacity: .65; cursor: wait; }
         #authLoading {
-            position: fixed;
-            inset: 0;
-            background: #f4f7f9;
-            z-index: 10000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 25px;
+            position: fixed; inset: 0; background: #f4f7f9; z-index: 10000;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 25px;
         }
-
-        #authLoading.hidden {
-            display: none;
-        }
-
+        #authLoading.hidden { display: none; }
         #authLoading .loading-box {
-            background: white;
-            padding: 30px 25px;
-            border-radius: 24px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-            width: min(90%, 330px);
+            background: white; padding: 30px 25px; border-radius: 24px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.08); width: min(90%,330px);
         }
-
         #authLoading img {
-            width: 60px;
-            height: 60px;
-            object-fit: contain;
-            border-radius: 8px;
+            width: 60px; height: 60px; object-fit: contain; border-radius: 8px;
             margin-bottom: 15px;
         }
-
-        #authLoading h2 {
-            margin: 0 0 8px;
-            color: #1a2a6c;
-            font-size: 1.15rem;
-        }
-
-        #authLoading p {
-            margin: 0;
-            color: #777;
-            font-size: 0.85rem;
-        }
-
+        #authLoading h2 { margin: 0 0 8px; color: #1a2a6c; font-size: 1.15rem; }
+        #authLoading p { margin: 0; color: #777; font-size: .85rem; }
         .loader {
-            width: 28px;
-            height: 28px;
-            border: 3px solid #e5e7eb;
-            border-top-color: #6a11cb;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            margin: 18px auto 0;
+            width: 28px; height: 28px; border: 3px solid #e5e7eb;
+            border-top-color: #6a11cb; border-radius: 50%;
+            animation: spin .8s linear infinite; margin: 18px auto 0;
         }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        /* =====================================================
-           OFFLINE OVERLAY
-        ====================================================== */
-
+        @keyframes spin { to { transform: rotate(360deg); } }
         #offlineOverlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: #ffffff;
-            z-index: 9999;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 24px;
-            font-family: Arial, sans-serif;
+            display: none; position: fixed; inset: 0; background: #fff; z-index: 9999;
+            align-items: center; justify-content: center; text-align: center;
+            padding: 24px; font-family: Arial,sans-serif;
         }
-
-        #offlineOverlay .icon {
-            font-size: 48px;
-            margin-bottom: 16px;
-        }
-
-        #offlineOverlay h2 {
-            margin: 0 0 10px;
-            color: #111;
-            font-size: 24px;
-        }
-
-        #offlineOverlay p {
-            color: #777;
-            line-height: 1.5;
-            margin: 0;
-            font-size: 15px;
-        }
-
+        #offlineOverlay .icon { font-size: 48px; margin-bottom: 16px; }
+        #offlineOverlay h2 { margin: 0 0 10px; color: #111; font-size: 24px; }
+        #offlineOverlay p { color: #777; line-height: 1.5; margin: 0; font-size: 15px; }
         #offlineRetryBtn {
-            margin-top: 20px;
-            border: none;
-            background: #075E54;
-            color: #fff;
-            padding: 14px 28px;
-            border-radius: 12px;
-            font-weight: bold;
-            font-size: 15px;
-            cursor: pointer;
+            margin-top: 20px; border: none; background: #075E54; color: #fff;
+            padding: 14px 28px; border-radius: 12px; font-weight: bold;
+            font-size: 15px; cursor: pointer;
         }
-
-        #offlineRetryBtn:active {
-            transform: scale(0.97);
+        #offlineRetryBtn:active { transform: scale(.97); }
+        @media (max-width: 340px) {
+            body { padding: 16px 10px; }
+            .dashboard-grid { gap: 10px; }
+            .card { padding: 10px; font-size: .86rem; border-radius: 22px; }
         }
     </style>
 </head>
-
 <body>
-
-    <!-- =====================================================
-         AUTHENTICATION LOADING SCREEN
-    ====================================================== -->
-
+    <!-- Authentication loading screen -->
     <div id="authLoading">
-
         <div class="loading-box">
-
-            <img
-                src="https://i.postimg.cc/0Qm3PLw5/1771700279759-2.jpg"
-                alt="Flexi Logo"
-            >
-
-            <h2>
-                Checking Admin Session
-            </h2>
-
-            <p>
-                Please wait while we verify your session...
-            </p>
-
+            <img src="https://i.postimg.cc/0Qm3PLw5/1771700279759-2.jpg" alt="Flexi Logo">
+            <h2>Checking Admin Session</h2>
+            <p>Please wait while we verify your session...</p>
             <div class="loader"></div>
-
         </div>
-
     </div>
 
-
-    <!-- =====================================================
-         DASHBOARD
-    ====================================================== -->
-
+    <!-- Dashboard header -->
     <header>
-
-        <img
-            src="https://i.postimg.cc/0Qm3PLw5/1771700279759-2.jpg"
-            alt="Flexi Logo"
-            class="logo"
-        >
-
-        <h1>
-            Flexi Admin Dashboard
-        </h1>
-
-        <div id="centerBadge">
-            Loading Center...
-        </div>
-
+        <img src="https://i.postimg.cc/0Qm3PLw5/1771700279759-2.jpg" alt="Flexi Logo" class="logo">
+        <h1>Flexi Admin Dashboard</h1>
+        <div id="centerBadge">Loading Center...</div>
     </header>
 
-
     <main class="dashboard-grid">
+        <a href="adminCBT.html" class="card c1">Manage Online CBT</a>
+        <a href="adminexpo.html" class="card c2">Upload Expo</a>
+        <a href="adminlocation.html" class="card c3">Manage Locations</a>
+        <a href="videos.html" class="card c4">Upload YouTube Videos</a>
+        <a href="announcement.html" class="card c4">Publish System Announcement</a>
+        <a href="adminpurchase.html" class="card c5">Update Cart</a>
+        <a href="newsupload.html" class="card c6">Enter Current News Update</a>
+        <a href="pdf.html" class="card c6">Upload PDFs</a>
+        <a href="admincenter.html" class="card c6">My Center Hub</a>
+        <a href="CBTupdates.html" class="card c7">Check Center CBT Updates</a>
+        <a href="staff.html" class="card c7">Tutor Employment</a>
+        <a href="quote.html" class="card c8">Enter Daily Motivational Quotes</a>
+        <a href="flag.html" class="card c8">Review Flagged Account</a>
+        <a href="scholarship.html" class="card c8">Add Scholarship</a>
 
-        <a href="adminCBT.html" class="card c1">
-            Manage Online CBT
+        <!-- NEW: Flexi Support Centre entry point -->
+        <a href="support-admin.html" class="card support-card"
+           aria-label="Open Flexi Support Centre to manage support tickets and replies">
+            Flexi Support Centre
         </a>
-
-        <a href="adminexpo.html" class="card c2">
-            Upload Expo
-        </a>
-
-        <a href="adminlocation.html" class="card c3">
-            Manage Locations
-        </a>
-
-        <a href="videos.html" class="card c4">
-            upload YouTube Videos
-        </a>
-
-        <a href="announcement.html" class="card c4">
-            Publish system announcement
-        </a>
-
-        <a href="adminpurchase.html" class="card c5">
-            update Cart
-        </a>
-
-        <a href="newsupload.html" class="card c6">
-            Enter Current News Update
-        </a>
-
-        <a href="pdf.html" class="card c6">
-            Upload PDFs
-        </a>
-
-        <a href="admincenter.html" class="card c6">
-            My Center Hub
-        </a>
-
-        <a href="CBTupdates.html" class="card c7">
-            Check Center CBT updates
-        </a>
-
-        <a href="staff.html" class="card c7">
-            Tutor Employment
-        </a>
-
-        <a href="quote.html" class="card c8">
-            Enter Daily Motivational Quotes
-        </a>
-
-        <a href="flag.html" class="card c8">
-            Review flagged account
-        </a>
-
-        <a href="scholarship.html" class="card c8">
-            Add Scholarship
-        </a>
-
     </main>
 
-
     <div class="logout-section">
-
-        <button id="logoutBtn">
-            Logout System
-        </button>
-
+        <button id="logoutBtn">Logout System</button>
     </div>
 
-
-    <!-- =====================================================
-         OFFLINE OVERLAY
-    ====================================================== -->
-
+    <!-- Offline overlay -->
     <div id="offlineOverlay">
-
         <div>
-
-            <div class="icon">
-                📡
-            </div>
-
-            <h2>
-                You're Offline
-            </h2>
-
-            <p>
-                Please check your internet connection<br>
-                and try again.
-            </p>
-
-            <button id="offlineRetryBtn">
-                🔄 Try Again
-            </button>
-
+            <div class="icon">📡</div>
+            <h2>You're Offline</h2>
+            <p>Please check your internet connection<br>and try again.</p>
+            <button id="offlineRetryBtn">🔄 Try Again</button>
         </div>
-
     </div>
 
-
-    <!-- =====================================================
-         FIREBASE AUTHENTICATION
-    ====================================================== -->
-
+    <!-- Firebase authentication -->
     <script type="module">
-
-        import {
-            initializeApp
-        } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-
-        import {
-            getAuth,
-            onAuthStateChanged,
-            signOut
-        } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-
-
-        /* =====================================================
-           FIREBASE CONFIG
-        ====================================================== */
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
         const firebaseConfig = {
-
-            apiKey:
-                "AIzaSyA0bM6pk1T1peGSS7qufVPEMOMuplnNRNM",
-
-            authDomain:
-                "waec2026jamb2027.firebaseapp.com",
-
-            databaseURL:
-                "https://waec2026jamb2027-default-rtdb.firebaseio.com",
-
-            projectId:
-                "waec2026jamb2027",
-
-            storageBucket:
-                "waec2026jamb2027.firebasestorage.app",
-
-            messagingSenderId:
-                "465373608641",
-
-            appId:
-                "1:465373608641:web:03d21cead99a3c9b65f240",
-
-            measurementId:
-                "G-XD6YTGGC30"
-
+            apiKey: "AIzaSyA0bM6pk1T1peGSS7qufVPEMOMuplnNRNM",
+            authDomain: "waec2026jamb2027.firebaseapp.com",
+            databaseURL: "https://waec2026jamb2027-default-rtdb.firebaseio.com",
+            projectId: "waec2026jamb2027",
+            storageBucket: "waec2026jamb2027.firebasestorage.app",
+            messagingSenderId: "465373608641",
+            appId: "1:465373608641:web:03d21cead99a3c9b65f240",
+            measurementId: "G-XD6YTGGC30"
         };
 
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const authLoading = document.getElementById("authLoading");
+        const centerBadge = document.getElementById("centerBadge");
+        const logoutBtn = document.getElementById("logoutBtn");
 
-        /* =====================================================
-           INITIALIZE FIREBASE
-        ====================================================== */
-
-        const app =
-            initializeApp(firebaseConfig);
-
-        const auth =
-            getAuth(app);
-
-
-        /* =====================================================
-           ELEMENTS
-        ====================================================== */
-
-        const authLoading =
-            document.getElementById(
-                "authLoading"
-            );
-
-        const centerBadge =
-            document.getElementById(
-                "centerBadge"
-            );
-
-        const logoutBtn =
-            document.getElementById(
-                "logoutBtn"
-            );
-
-
-        /* =====================================================
-           READ SESSION CREATED BY index.html
-        ====================================================== */
-
+        /* Read session created by index.html */
         let adminSession = null;
-
-
         try {
-
-            const savedSession =
-                sessionStorage.getItem(
-                    "fecAdminSession"
-                );
-
-
-            if (savedSession) {
-
-                adminSession =
-                    JSON.parse(savedSession);
-
-            }
-
+            const savedSession = sessionStorage.getItem("fecAdminSession");
+            if (savedSession) adminSession = JSON.parse(savedSession);
         } catch (error) {
-
-            console.error(
-                "Unable to read admin session:",
-                error
-            );
-
+            console.error("Unable to read admin session:", error);
         }
 
-
-        /* =====================================================
-           FUNCTION: DISPLAY ADMIN SESSION
-        ====================================================== */
-
         function displayAdminSession() {
+            if (!adminSession) return;
+            const centerName = adminSession.centerName || "Authorized Center";
+            const centerID = adminSession.centerID || "ID-000";
+            centerBadge.innerText = `${centerName} [${centerID}]`;
+        }
 
-            if (!adminSession) {
+        /* If session exists, display it immediately */
+        if (adminSession) displayAdminSession();
+
+        /*
+         * Firebase remains the source of authentication.
+         * Preserve the existing session-restoration and compatibility behavior.
+         */
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                if (!adminSession) {
+                    const centerID =
+                        sessionStorage.getItem("centerID") ||
+                        localStorage.getItem("centerID") || "";
+                    const centerName =
+                        sessionStorage.getItem("centerName") ||
+                        localStorage.getItem("centerName") || "Authorized Center";
+                    const adminEmail =
+                        sessionStorage.getItem("adminEmail") ||
+                        localStorage.getItem("adminEmail") || user.email || "";
+
+                    adminSession = {
+                        uid: user.uid,
+                        email: user.email || adminEmail,
+                        centerID,
+                        centerName,
+                        adminEmail
+                    };
+                    sessionStorage.setItem("fecAdminSession", JSON.stringify(adminSession));
+                }
+                displayAdminSession();
+                authLoading.classList.add("hidden");
                 return;
             }
 
+            if (!adminSession) {
+                /* Redirect only when online to avoid an offline redirect loop. */
+                if (navigator.onLine) window.location.replace("index.html");
+                return;
+            }
 
-            const centerName =
-                adminSession.centerName ||
-                "Authorized Center";
-
-
-            const centerID =
-                adminSession.centerID ||
-                "ID-000";
-
-
-            centerBadge.innerText =
-                `${centerName} [${centerID}]`;
-
-        }
-
-
-        /* =====================================================
-           IF SESSION EXISTS, DISPLAY IT IMMEDIATELY
-           
-           This is the key change.
-
-           home.html no longer waits for Firebase before
-           knowing which center is logged in.
-        ====================================================== */
-
-        if (adminSession) {
-
+            /* Existing session was supplied by index.html; allow Firebase restoration. */
             displayAdminSession();
+            authLoading.classList.add("hidden");
+        });
 
-        }
+        /* Logout */
+        logoutBtn.addEventListener("click", async () => {
+            const confirmed = confirm("Are you sure you want to logout?");
+            if (!confirmed) return;
 
+            logoutBtn.disabled = true;
+            logoutBtn.innerText = "Logging out...";
 
-        /* =====================================================
-           FIREBASE AUTH STATE
-           
-           Firebase is still used for real authentication.
-
-           IMPORTANT:
-           We do NOT immediately redirect simply because the
-           first callback is null.
-
-           We first allow Firebase to restore its session.
-        ====================================================== */
-
-        let authStateChecked = false;
-
-
-        onAuthStateChanged(
-            auth,
-            (user) => {
-
-                authStateChecked = true;
-
-
-                /* =============================================
-                   AUTHENTICATED
-                ============================================= */
-
-                if (user) {
-
-                    /*
-                     * If Firebase has a user, keep the dashboard
-                     * open and use the session data already passed
-                     * from index.html.
-                     */
-
-                    if (!adminSession) {
-
-                        /*
-                         * Compatibility fallback:
-                         * If an older session exists, use the
-                         * existing sessionStorage/localStorage
-                         * values.
-                         */
-
-                        const centerID =
-                            sessionStorage.getItem(
-                                "centerID"
-                            ) ||
-                            localStorage.getItem(
-                                "centerID"
-                            ) ||
-                            "";
-
-
-                        const centerName =
-                            sessionStorage.getItem(
-                                "centerName"
-                            ) ||
-                            localStorage.getItem(
-                                "centerName"
-                            ) ||
-                            "Authorized Center";
-
-
-                        const adminEmail =
-                            sessionStorage.getItem(
-                                "adminEmail"
-                            ) ||
-                            localStorage.getItem(
-                                "adminEmail"
-                            ) ||
-                            user.email ||
-                            "";
-
-
-                        adminSession = {
-
-                            uid:
-                                user.uid,
-
-                            email:
-                                user.email ||
-                                adminEmail,
-
-                            centerID:
-                                centerID,
-
-                            centerName:
-                                centerName,
-
-                            adminEmail:
-                                adminEmail
-
-                        };
-
-
-                        /*
-                         * Rebuild the complete session so that
-                         * other dashboard pages can use it.
-                         */
-
-                        sessionStorage.setItem(
-                            "fecAdminSession",
-                            JSON.stringify(
-                                adminSession
-                            )
-                        );
-
-                    }
-
-
-                    displayAdminSession();
-
-
-                    /*
-                     * Authentication is complete.
-                     * Remove loading screen.
-                     */
-
-                    authLoading.classList.add(
-                        "hidden"
-                    );
-
-
-                    return;
-
-                }
-
-
-                /* =============================================
-                   NO FIREBASE USER
-                ============================================= */
-
-                /*
-                 * If there is no Firebase user AND no admin
-                 * session, then this page should not be accessible.
-                 */
-
-                if (!adminSession) {
-
-                    /*
-                     * Only redirect when online.
-                     *
-                     * This prevents the offline situation from
-                     * creating a redirect loop.
-                     */
-
-                    if (navigator.onLine) {
-
-                        window.location.replace(
-                            "index.html"
-                        );
-
-                    }
-
-                    return;
-
-                }
-
-
-                /*
-                 * We have the session from index.html.
-                 *
-                 * Do NOT immediately kick the user out.
-                 *
-                 * Firebase may still be restoring the authenticated
-                 * session.
-                 */
-
-                displayAdminSession();
-
-
-                authLoading.classList.add(
-                    "hidden"
-                );
-
+            try {
+                await signOut(auth);
+                sessionStorage.removeItem("fecAdminSession");
+                sessionStorage.removeItem("centerID");
+                sessionStorage.removeItem("centerName");
+                sessionStorage.removeItem("adminEmail");
+                localStorage.removeItem("centerID");
+                localStorage.removeItem("centerName");
+                localStorage.removeItem("adminEmail");
+                window.location.replace("index.html");
+            } catch (error) {
+                console.error("Logout error:", error);
+                alert("Logout failed: " + (error.message || "Please try again."));
+                logoutBtn.disabled = false;
+                logoutBtn.innerText = "Logout System";
             }
-        );
-
-
-        /* =====================================================
-           LOGOUT
-        ====================================================== */
-
-        logoutBtn.addEventListener(
-            "click",
-            async () => {
-
-                const confirmed =
-                    confirm(
-                        "Are you sure you want to logout?"
-                    );
-
-
-                if (!confirmed) {
-                    return;
-                }
-
-
-                logoutBtn.disabled = true;
-
-                logoutBtn.innerText =
-                    "Logging out...";
-
-
-                try {
-
-                    /*
-                     * Sign out from Firebase.
-                     */
-
-                    await signOut(auth);
-
-
-                    /*
-                     * Remove the new session.
-                     */
-
-                    sessionStorage.removeItem(
-                        "fecAdminSession"
-                    );
-
-
-                    sessionStorage.removeItem(
-                        "centerID"
-                    );
-
-                    sessionStorage.removeItem(
-                        "centerName"
-                    );
-
-                    sessionStorage.removeItem(
-                        "adminEmail"
-                    );
-
-
-                    /*
-                     * Remove the old compatibility values.
-                     */
-
-                    localStorage.removeItem(
-                        "centerID"
-                    );
-
-                    localStorage.removeItem(
-                        "centerName"
-                    );
-
-                    localStorage.removeItem(
-                        "adminEmail"
-                    );
-
-
-                    /*
-                     * Return to login page.
-                     */
-
-                    window.location.replace(
-                        "index.html"
-                    );
-
-                } catch (error) {
-
-                    console.error(
-                        "Logout error:",
-                        error
-                    );
-
-
-                    alert(
-                        "Logout failed: " +
-                        (
-                            error.message ||
-                            "Please try again."
-                        )
-                    );
-
-
-                    logoutBtn.disabled = false;
-
-                    logoutBtn.innerText =
-                        "Logout System";
-
-                }
-
-            }
-        );
-
+        });
     </script>
 
-
-    <!-- =====================================================
-         OFFLINE HANDLING
-    ====================================================== -->
-
+    <!-- Offline handling -->
     <script>
+        const overlay = document.getElementById("offlineOverlay");
+        const retryBtn = document.getElementById("offlineRetryBtn");
 
-        const overlay =
-            document.getElementById(
-                "offlineOverlay"
-            );
-
-
-        const retryBtn =
-            document.getElementById(
-                "offlineRetryBtn"
-            );
-
-
-        function showOffline() {
-
-            overlay.style.display =
-                "flex";
-
-        }
-
-
-        function hideOffline() {
-
-            overlay.style.display =
-                "none";
-
-        }
-
-
+        function showOffline() { overlay.style.display = "flex"; }
+        function hideOffline() { overlay.style.display = "none"; }
         function checkOnline() {
-
-            if (navigator.onLine) {
-
-                hideOffline();
-
-            } else {
-
-                showOffline();
-
-            }
-
+            if (navigator.onLine) hideOffline();
+            else showOffline();
         }
 
+        window.addEventListener("offline", showOffline);
+        window.addEventListener("online", hideOffline);
 
-        window.addEventListener(
-            "offline",
-            showOffline
-        );
-
-
-        window.addEventListener(
-            "online",
-            hideOffline
-        );
-
-
-        retryBtn.addEventListener(
-            "click",
-            () => {
-
-                if (navigator.onLine) {
-
-                    hideOffline();
-
-                    /*
-                     * Reload only when the user actually has
-                     * internet again.
-                     */
-
-                    window.location.reload();
-
-                } else {
-
-                    retryBtn.innerText =
-                        "Still offline...";
-
-
-                    setTimeout(
-                        () => {
-
-                            retryBtn.innerText =
-                                "🔄 Try Again";
-
-                        },
-                        1200
-                    );
-
-                }
-
+        retryBtn.addEventListener("click", () => {
+            if (navigator.onLine) {
+                hideOffline();
+                window.location.reload();
+            } else {
+                retryBtn.innerText = "Still offline...";
+                setTimeout(() => { retryBtn.innerText = "🔄 Try Again"; }, 1200);
             }
-        );
-
+        });
 
         checkOnline();
-
     </script>
-
 </body>
 </html>
