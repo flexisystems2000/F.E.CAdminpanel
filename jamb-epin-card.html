@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB ePIN Card Generator | F.E.C Admin</title>
+<style>
+:root{--green:#08783e;--deep:#034b2c;--gold:#f4d46a;--bg:#f3f6f4}
+*{box-sizing:border-box}body{margin:0;padding:20px;background:var(--bg);font-family:Arial,sans-serif;color:#173326}
+.wrap{max-width:760px;margin:auto}.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.top img{width:48px;height:48px;object-fit:contain;border-radius:9px}.top h1{font-size:1.25rem;margin:0;color:#123c29}.top p{margin:4px 0 0;color:#68786e;font-size:.86rem}
+.panel{background:#fff;padding:22px;border-radius:18px;box-shadow:0 8px 25px #123c2910;margin-bottom:20px}
+.panel h2{margin:0 0 18px;font-size:1.1rem}.field{margin-bottom:14px}.field label{display:block;font-weight:700;font-size:.82rem;margin-bottom:6px;color:#344c3e}
+.field input{width:100%;padding:13px;border:1px solid #d7e2da;border-radius:10px;font-size:1rem;outline:none}.field input:focus{border-color:#13834b;box-shadow:0 0 0 3px #13834b18}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:13px 18px;font-weight:700;cursor:pointer}.primary{background:#08783e;color:white}.secondary{background:#e8f1eb;color:#155b36}.hint{font-size:.8rem;color:#6d7b72;line-height:1.5;margin:12px 0 0}
+.preview-shell{overflow-x:auto;padding:8px 0 12px}.epin-card{width:525px;height:300px;max-width:none;position:relative;overflow:hidden;border-radius:15px;color:#fff;background:linear-gradient(125deg,#056332,#0b9650 58%,#064b30);box-shadow:0 12px 30px #082b1c30;padding:18px 22px;isolation:isolate}
+.epin-card:before{content:"";position:absolute;width:310px;height:310px;border:2px solid #ffffff19;border-radius:50%;right:-85px;top:-135px;box-shadow:0 0 0 22px #ffffff09,0 0 0 48px #ffffff08;z-index:-1}
+.epin-card:after{content:"";position:absolute;inset:auto 0 0;height:9px;background:linear-gradient(90deg,#f7d76e,#fff1b7,#d3a82c)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand-logo{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}
+.jamb-logo{width:64px;height:56px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
+.card-heading{flex:1;text-align:center;min-width:0}.card-heading strong{display:block;font-size:17px;letter-spacing:.6px;line-height:1.15}.card-heading span{display:inline-block;margin-top:6px;background:#f6d96e;color:#16482d;font-weight:900;letter-spacing:1px;padding:5px 10px;border-radius:4px;font-size:12px}
+.gold-rule{height:1px;background:#f5d76d;margin:13px 0 12px}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}.detail label{display:block;color:#d8f3e2;font-size:9px;font-weight:800;letter-spacing:1.2px;margin-bottom:4px}.detail strong{display:block;font-size:14px;letter-spacing:.3px;overflow-wrap:anywhere;min-height:17px}
+.pin-row{grid-column:1/-1;background:#ffffff18;border:1px solid #ffffff42;border-radius:7px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between}.pin-row strong{font-size:17px;letter-spacing:2px}
+.card-footer{position:absolute;left:22px;right:22px;bottom:18px;text-align:center;font-size:10px;font-weight:700;letter-spacing:.25px;color:#fff5d5}
+.note{font-size:.78rem;color:#718076;margin-top:10px}
+@media(max-width:560px){body{padding:13px}.panel{padding:16px}.preview-shell{margin-right:-5px}}
+@media print{body{background:#fff;padding:0}.top,.form-panel,.note{display:none!important}.panel{box-shadow:none;padding:0}.preview-shell{overflow:visible}.epin-card{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><img src="https://i.postimg.cc/0Qm3PLw5/1771700279759-2.jpg" alt="Flexi logo"><div><h1>JAMB ePIN Card Generator</h1><p>F.E.C Admin Panel · Create a printable provisional ePIN card</p></div></header>
+<section class="panel form-panel">
+<h2>Candidate information</h2>
+<form id="cardForm" autocomplete="off">
+<div class="field"><label for="candidateName">NAME</label><input id="candidateName" maxlength="70" required placeholder="Candidate full name"></div>
+<div class="field"><label for="profileCode">PROFILE CODE</label><input id="profileCode" maxlength="30" required placeholder="JAMB profile code"></div>
+<div class="field"><label for="nin">NIN</label><input id="nin" inputmode="numeric" maxlength="11" required placeholder="11-digit NIN"></div>
+<div class="field"><label for="epin">E-PIN</label><input id="epin" maxlength="40" required placeholder="Candidate e-PIN"></div>
+<div class="actions"><button class="btn primary" type="submit">Generate card preview</button><button class="btn secondary" type="reset">Clear fields</button></div>
+<p class="hint">The card is generated in your browser only. Candidate details are not uploaded or saved by this page. Handle NIN and e-PIN confidentially.</p>
+</form>
+</section>
+<section class="panel">
+<h2>Card preview · Business card size</h2>
+<div class="preview-shell">
+<div class="epin-card" id="cardPreview">
+<div class="card-head">
+<img class="brand-logo" src="https://i.postimg.cc/0Qm3PLw5/1771700279759-2.jpg" alt="Flexi Educational Consult logo">
+<div class="card-heading"><strong>FLEXI EDUCATIONAL CONSULT</strong><span>PROVISIONAL JAMB E-PIN</span></div>
+<img class="jamb-logo" src="https://i.postimg.cc/651CKsfF/images-(2).jpg" alt="JAMB logo">
+</div>
+<div class="gold-rule"></div>
+<div class="details">
+<div class="detail"><label> CANDIDATE NAME</label><strong id="outName">CANDIDATE NAME</strong></div>
+<div class="detail"><label>PROFILE CODE</label><strong id="outProfile">PROFILE CODE</strong></div>
+<div class="detail"><label>NIN</label><strong id="outNin">•••••••••••</strong></div>
+<div class="detail pin-row"><label>E-PIN</label><strong id="outPin">•••• •••• ••••</strong></div>
+</div>
+<div class="card-footer">Thanks for choosing us, Goodluck in your exam.</div>
+</div>
+</div>
+<div class="actions"><button class="btn primary" id="downloadBtn" type="button" disabled>Download card as PNG</button><button class="btn secondary" id="printBtn" type="button" disabled>Print card</button></div>
+<p class="note">Print at 100% scale. Card layout is 3.5 × 2 inches (business-card ratio). This is a provisional information card, not a JAMB-issued document or proof of e-PIN activation.</p>
+</section>
+</div>
+<script>
+const form=document.getElementById('cardForm');
+const fields={name:document.getElementById('candidateName'),profile:document.getElementById('profileCode'),nin:document.getElementById('nin'),pin:document.getElementById('epin')};
+let generated=false;
+function setText(id,value){document.getElementById(id).textContent=value||'—'}
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!form.reportValidity())return;
+ if(fields.nin.value.trim()&&!/^\d{11}$/.test(fields.nin.value.trim())){alert('Please enter an 11-digit NIN.');fields.nin.focus();return}
+ setText('outName',fields.name.value.trim().toUpperCase());
+ setText('outProfile',fields.profile.value.trim());
+ setText('outNin',fields.nin.value.trim());
+ setText('outPin',fields.pin.value.trim());
+ generated=true;document.getElementById('downloadBtn').disabled=false;document.getElementById('printBtn').disabled=false;
+});
+form.addEventListener('reset',()=>{setTimeout(()=>{setText('outName','CANDIDATE NAME');setText('outProfile','PROFILE CODE');setText('outNin','•••••••••••');setText('outPin','•••• •••• ••••');generated=false;document.getElementById('downloadBtn').disabled=true;document.getElementById('printBtn').disabled=true},0)});
+document.getElementById('printBtn').addEventListener('click',()=>{if(generated)window.print()});
+document.getElementById('downloadBtn').addEventListener('click',async()=>{
+ if(!generated)return;
+ const card=document.getElementById('cardPreview');
+ const canvas=document.createElement('canvas');canvas.width=1050;canvas.height=600;
+ const ctx=canvas.getContext('2d');
+ const roundRect=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r)};
+ const gradient=ctx.createLinearGradient(0,0,1050,600);gradient.addColorStop(0,'#056332');gradient.addColorStop(.58,'#0b9650');gradient.addColorStop(1,'#064b30');
+ ctx.fillStyle=gradient;roundRect(0,0,1050,600,30);ctx.fill();
+ ctx.save();ctx.strokeStyle='#ffffff18';ctx.lineWidth=4;ctx.beginPath();ctx.arc(980,20,300,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(980,20,250,0,Math.PI*2);ctx.stroke();ctx.restore();
+ ctx.fillStyle='#f4d46a';ctx.fillRect(0,582,1050,18);
+ async function loadImage(src){return new Promise(resolve=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=src})}
+ const [flexi,jamb]=await Promise.all([loadImage('https://i.postimg.cc/0Qm3PLw5/1771700279759-2.jpg'),loadImage('https://i.postimg.cc/651CKsfF/images-(2).jpg')]);
+ function logo(im,x,y,w,h,label){ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(x,y,w,h,14);ctx.fill();if(im){const scale=Math.min((w-12)/im.width,(h-12)/im.height);const iw=im.width*scale,ih=im.height*scale;ctx.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih)}else{ctx.fillStyle='#145a36';ctx.font='bold 15px Arial';ctx.textAlign='center';ctx.fillText(label,x+w/2,y+h/2+5)}}
+ logo(flexi,44,34,112,112,'FLEXI');logo(jamb,894,34,112,112,'JAMB');
+ ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='bold 33px Arial';ctx.fillText('FLEXI EDUCATIONAL CONSULT',525,77);
+ ctx.fillStyle='#f6d96e';ctx.beginPath();ctx.roundRect(285,94,480,44,8);ctx.fill();ctx.fillStyle='#16482d';ctx.font='bold 24px Arial';ctx.fillText('PROVISIONAL JAMB E-PIN',525,124);
+ ctx.fillStyle='#f5d76d';ctx.fillRect(44,169,962,2);
+ const name=fields.name.value.trim().toUpperCase(),profile=fields.profile.value.trim(),nin=fields.nin.value.trim(),pin=fields.pin.value.trim();
+ function label(text,x,y){ctx.textAlign='left';ctx.fillStyle='#d8f3e2';ctx.font='bold 18px Arial';ctx.fillText(text,x,y)}
+ function value(text,x,y,size=29){ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font='bold '+size+'px Arial';ctx.fillText(text,x,y,440)}
+ label('CANDIDATE NAME',48,225);value(name,48,268,Math.min(30,Math.max(19,850/name.length)));
+ label('PROFILE CODE',548,225);value(profile,548,268);
+ label('NIN',48,332);value(nin,48,374);
+ ctx.fillStyle='#ffffff20';ctx.strokeStyle='#ffffff66';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(44,405,962,91,14);ctx.fill();ctx.stroke();
+ label('E-PIN',66,440);value(pin,66,480,34);
+ ctx.textAlign='center';ctx.fillStyle='#fff5d5';ctx.font='bold 20px Arial';ctx.fillText('Thanks for choosing us, Goodluck in your exam.',525,550);
+ canvas.toBlob(blob=>{if(!blob){alert('Could not create PNG. Please use Print card instead.');return}const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='JAMB-ePIN-'+(name.replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')||'candidate')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)},'image/png');
+});
+</script>
+</body>
+</html>
