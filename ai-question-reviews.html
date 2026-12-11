@@ -31,7 +31,7 @@ img.question-image{max-width:100%;max-height:260px;object-fit:contain;display:bl
 </main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import {getDatabase,ref,onValue,update} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 const firebaseConfig={apiKey:"AIzaSyA0bM6pk1T1peGSS7quvFPEMOMuplnNRNM",authDomain:"waec2026jamb2027.firebaseapp.com",databaseURL:"https://waec2026jamb2027-default-rtdb.firebaseio.com",projectId:"waec2026jamb2027",storageBucket:"waec2026jamb2027.firebasestorage.app",messagingSenderId:"465373608641",appId:"1:465373608641:web:03d21cead99a3c9b65f240"};
@@ -60,7 +60,7 @@ onAuthStateChanged(auth,async user=>{
  try{const snap=await getDoc(doc(firestore,"admins",user.uid));if(!snap.exists())throw new Error("No administrator record found.");
   admin={uid:user.uid,email:user.email||""};message.textContent="Administrator verified. Live review queue connected.";
   onValue(ref(database,"aiQuestionReviews"),snap=>{allReviews=snap.val()||{};render();},err=>{message.textContent="Unable to load review queue: "+err.message;});
- }catch(err){message.textContent="Access denied: "+err.message;await auth.signOut?.();setTimeout(()=>location.href="index.html",1000);}
+ }catch(err){message.textContent="Access denied: "+err.message;await signOut(auth);setTimeout(()=>location.href="index.html",1000);}
 });
 </script>
 </body>
