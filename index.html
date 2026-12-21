@@ -446,9 +446,20 @@
                        9. REDIRECT TO DASHBOARD
                     ================================================= */
 
-                    window.location.replace(
-                        "home.html"
-                    );
+                    const requestedNext = new URLSearchParams(window.location.search).get("next");
+                    let destination = "home.html";
+                    if (requestedNext) {
+                        try {
+                            const parsedNext = new URL(requestedNext, window.location.href);
+                            if (parsedNext.origin === window.location.origin &&
+                                !parsedNext.pathname.endsWith("/index.html")) {
+                                destination = parsedNext.pathname + parsedNext.search + parsedNext.hash;
+                            }
+                        } catch (_) {
+                            destination = "home.html";
+                        }
+                    }
+                    window.location.replace(destination);
 
                 }
 
