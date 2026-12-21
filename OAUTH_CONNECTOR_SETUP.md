@@ -19,10 +19,10 @@
 Configure these on the PHP host serving `flexieduconsult.com.ng`:
 
 - `FIREBASE_SERVICE_ACCOUNT_JSON`: service-account JSON for Firebase project `waec2026jamb2027`. Keep this secret on the server only.
-- `FLEXI_OAUTH_ADMIN_EMAILS` or `FLEXI_OAUTH_ADMIN_UIDS`: comma-separated list of the administrators allowed to register/manage Agents.
-- `FLEXI_OAUTH_ALLOWED_ORIGINS`: comma-separated exact origin(s) of the deployed F.E.CAdminpanel frontend, including scheme and port if any. Example format: `https://your-admin-host.example`. Do not include a path and do not use `*`.
+- `FLEXI_OAUTH_ADMIN_EMAILS` or `FLEXI_OAUTH_ADMIN_UIDS` (recommended): comma-separated list of administrators allowed to register/manage Agents. If either is configured, it is authoritative. If neither is configured, the backend checks the existing Firestore `admins/{uid}` record used by the F.E.CAdminpanel login.
+- `FLEXI_OAUTH_ALLOWED_ORIGINS` (optional): comma-separated exact browser origins. If unset, the backend allows only `https://flexisystems2000.github.io`, the origin used by this GitHub Pages admin panel. Do not include a path and do not use `*`.
 
-The OAuth server now enforces this origin allowlist for browser preflight and API calls. Do not expose the service-account JSON or client secrets in frontend files.
+The OAuth server enforces exact-origin CORS for browser preflight and API calls. Do not expose the service-account JSON or client secrets in frontend files.
 
 ## F.E.CAdminpanel
 
@@ -34,9 +34,9 @@ The frontend registers public clients using Authorization Code + PKCE. Public Ag
 
 ## Before announcing availability
 
-1. Confirm the exact live F.E.CAdminpanel origin and add it to `FLEXI_OAUTH_ALLOWED_ORIGINS` on the PHP host.
-2. Add the authorised administrator email(s) or UID(s) to the PHP host's admin allowlist.
-3. Confirm the PHP host has the Firebase service account JSON environment variable.
+1. Confirm the PHP host has the Firebase service-account JSON environment variable.
+2. Optionally configure an explicit connector-admin email/UID allowlist; otherwise, ensure authorised administrators have their existing Firestore `admins/{uid}` record.
+3. Optionally set `FLEXI_OAUTH_ALLOWED_ORIGINS` if the admin panel is moved to another origin.
 4. Test registration, disabled-client rejection, login return (including signup), callback URI matching, code expiry/single-use, PKCE exchange, and token revocation.
 5. Verify that the PHP OAuth files are actually deployed to the public PHP host. The Render service named `flexieduconsult` was found configured as Node.js, so it must not be treated as the PHP OAuth host without a deliberate runtime migration.
 
